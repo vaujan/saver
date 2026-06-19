@@ -11,4 +11,21 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  # Note by Fauzan:
+  # To write our first Hello World in rails, we need to write at minimum: a route, a controller with an action, and view to render.
+  # "get" is the method we use for the "/items" path, and way route it to ItemsController in the index action
+
+  # method -> path -> controller with action
+  # get "/items", to: "items#index"
+  # get "/items/new", to: "items#new"
+  # post "/items", to: "items#create"
+  # patch "/items/:id", to: "items#update"
+  # put "/items/:id", to: "items#update"
+  # delete "/items/:id", to: "items#destroy"
+
+  # Rails make it simpler to write the above, so it will be way less redudancy
+  resources :items
+  # localhost:3000 will render the "/items" views
+  root "items#index"
 end
